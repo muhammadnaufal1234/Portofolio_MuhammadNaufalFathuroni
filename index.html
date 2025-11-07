@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Muhammad Naufal Fathuroni | Web Developer & UI/UX Designer</title>
+  <meta name="description" content="Portfolio pribadi Muhammad Naufal Fathuroni - Mahasiswa Teknik Informatika yang berfokus pada Web Development dan UI/UX Design. Lihat proyek, keahlian, dan sertifikat saya." />
+  <meta name="keywords" content="web developer, ui ux designer, teknik informatika, portfolio, front-end developer, full-stack developer" />
+  <meta name="author" content="Muhammad Naufal Fathuroni" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Muhammad Naufal Fathuroni | Web Developer & UI/UX Designer" />
+  <meta property="og:description" content="Portfolio pribadi mahasiswa Teknik Informatika dengan fokus Web Development dan UI/UX Design" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Muhammad Naufal Fathuroni | Web Developer & UI/UX Designer" />
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧑‍💻</text></svg>" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Preload critical assets -->
+  <link rel="preload" href="assets/FotoProfil.jpg" as="image" />
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="Kembali ke beranda">
+        <div class="logo" aria-hidden="true">MN</div>
+        <div>
+          <div style="font-weight:800">Muhammad Naufal Fathuroni</div>
+          <small style="color:var(--muted)">Mahasiswa Teknik Informatika</small>
+        </div>
+      </a>
+      
+      <nav role="navigation" aria-label="Menu navigasi utama">
+        <ul>
+          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+          <li><a href="#keahlian" class="nav-link">Keahlian</a></li>
+          <li><a href="#proyek" class="nav-link">Proyek</a></li>
+          <li><a href="#sertifikat" class="nav-link">Sertifikat</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+      
+      <button class="btn btn-ghost" id="themeBtn" aria-label="Ganti tema tampilan" title="Ganti tema">
+        <span id="themeIcon">🌓</span>
+        <span>Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- HERO SECTION / BERANDA -->
+    <section id="beranda" class="hero" aria-labelledby="hero-title">
+      <div class="animate-slide-in-left">
+        <span class="tag" role="status">
+          <span aria-hidden="true">🔭</span> 
+          <span>Fokus: Web Developer | UI/UX Design</span>
+        </span>
+        
+        <h1 id="hero-title">
+          Halo, saya <span class="grad-text">Muhammad Naufal Fathuroni</span>.
+        </h1>
+        
+        <p class="lead">
+          Mahasiswa <em>Teknik Informatika</em> yang antusias menciptakan solusi digital yang berdampak. 
+          Berfokus pada pengembangan web yang efisien (Full-Stack/Front-End) dengan keahlian khusus dalam 
+          merancang pengalaman pengguna (UI/UX Design) yang intuitif dan menarik. Tujuan saya adalah membangun 
+          produk yang tidak hanya berfungsi dengan baik, tetapi juga disukai oleh pengguna.
+        </p>
+        
+        <div class="cta-row">
+          <a class="btn" href="#proyek" aria-label="Lihat proyek saya">
+            <span aria-hidden="true"></span> Lihat Project
+          </a>
+          <a class="btn btn-outline" href="#sertifikat" aria-label="Lihat sertifikat saya">
+            <span aria-hidden="true"></span> Lihat Sertifikat
+          </a>
+          <a class="btn btn-ghost" href="#kontak" aria-label="Hubungi saya">
+            <span aria-hidden="true"></span> Hubungi
+          </a>
+        </div>
+      </div>
+      
+      <figure class="avatar card animate-slide-in-right" aria-label="Foto profil Muhammad Naufal Fathuroni">
+        <img 
+          alt="Foto profil Muhammad Naufal Fathuroni" 
+          src="assets/FotoProfil.jpg"
+          loading="eager"
+          width="400"
+          height="400"
+        />
+      </figure>
+    </section>
+
+    <!-- TENTANG SECTION -->
+    <section id="tentang" aria-labelledby="about-title">
+      <h2 id="about-title" class="section-title">Tentang Saya</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <p>
+            Saya sedang menempuh studi di bidang Teknik Informatika. Ketertarikan utama saya meliputi
+            <strong>pengembangan web</strong>, <strong>UI & UX Design dan Adobe Photoshop</strong>, dan otomasi alur kerja.
+            Di luar kampus, saya kerap mengikuti kompetisi/komunitas teknologi untuk melatih keterampilan
+            kolaborasi, komunikasi, dan riset.
+          </p>
+          <p>
+            Nilai kerja saya sederhana: tulis kode yang rapi, buat dokumentasi yang jelas, dan bangun produk
+            yang menyelesaikan masalah nyata.
+          </p>
+          
+          <div class="cta-row">
+            <a 
+              class="btn" 
+              href="assets/RESUME_NAUFAL.pdf" 
+              download="Muhammad_Naufal_CV" 
+              target="_blank"
+              aria-label="Unduh CV saya dalam format PDF"
+            >
+              <span aria-hidden="true"></span> Unduh CV
+            </a>
+            <a 
+              class="btn btn-outline" 
+              href="https://github.com/muhammadnaufal" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Kunjungi profil GitHub saya (terbuka di tab baru)"
+            >
+              <span aria-hidden="true"></span> GitHub
+            </a>
+            <a 
+              class="btn btn-outline" 
+              href="https://www.instagram.com/novalfaqihh?igsh=MW5zcHltdGF4NnZ6aQ%3D%3D&utm_source=qr" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Kunjungi profil Instagram saya (terbuka di tab baru)"
+            >
+              <span aria-hidden="true"></span> Instagram
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 style="margin-top:0">Info Singkat</h3>
+          <ul style="margin:0; padding-left:20px; line-height:1.8">
+            <li><strong>Domisili:</strong> Indonesia</li>
+            <li><strong>Minat:</strong> Frontend, Ui\Ux Design</li>
+            <li><strong>Bahasa:</strong> Indonesia (Native), Inggris (Intermediate)</li>
+            <li><strong>Status:</strong> <span class="status success">Tersedia untuk proyek</span></li>
+          </ul>
+          
+          <div style="margin-top:18px; padding:12px; background:color-mix(in oklab, var(--brand), transparent 92%); border-radius:var(--radius); border-left:3px solid var(--brand)">
+            <small style="color:var(--muted)">
+              <strong></strong> Mahasiswa Teknik Informatika Universitas Pelita bangsa | Cikarang Selatan.
+            </small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN SECTION -->
+    <section id="keahlian" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="section-title">Keahlian</h2>
+      
+      <div class="card">
+        <h3 style="margin-top:0; margin-bottom:16px">Teknologi & Tools</h3>
+        <div class="skills" id="skillChips" role="list">
+          <span class="chip" role="listitem" data-tooltip="HyperText Markup Language">HTML5</span>
+          <span class="chip" role="listitem" data-tooltip="Cascading Style Sheets">CSS3</span>
+          <span class="chip" role="listitem" data-tooltip="Programming Language">JavaScript</span>
+          <span class="chip" role="listitem" data-tooltip="Programming Language">Python</span>
+          <span class="chip" role="listitem" data-tooltip="Version Control">Git & GitHub</span>
+          <span class="chip" role="listitem" data-tooltip="Design Tool">Figma</span>
+          <span class="chip" role="listitem" data-tooltip="Design Tool">Canva & Adobe Photoshop</span>
+          <span class="chip" role="listitem" data-tooltip="CSS Framework">Laravel</span>
+          <span class="chip" role="listitem" data-tooltip="Database">SQL Basics</span>
+          <span class="chip" role="listitem" data-tooltip="Networking">Jaringan Dasar</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h3 style="margin-top:0; margin-bottom:8px">Level Kemampuan</h3>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:20px">
+          Visualisasi tingkat keahlian dalam berbagai teknologi
+        </p>
+        
+        <div class="meter-wrap">
+          <div class="meter-item">
+            <span class="meter-label">HTML & CSS</span>
+            <div class="meter" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="HTML & CSS 90%">
+              <span data-width="100" style="width:0%"></span>
+            </div>
+          </div>
+          
+          <div class="meter-item">
+            <span class="meter-label">JavaScript</span>
+            <div class="meter" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript 75%">
+              <span data-width="80" style="width:0%"></span>
+            </div>
+          </div>
+          
+          <div class="meter-item">
+            <span class="meter-label">UI/UX Design</span>
+            <div class="meter" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="UI/UX Design 100%">
+              <span data-width="100" style="width:0%"></span>
+            </div>
+          </div>
+          
+          <div class="meter-item">
+            <span class="meter-label">Python</span>
+            <div class="meter" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Python 60%">
+              <span data-width="75" style="width:0%"></span>
+            </div>
+          </div>
+          
+          <div class="meter-item">
+            <span class="meter-label">Jaringan</span>
+            <div class="meter" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Jaringan 65%">
+              <span data-width="85" style="width:0%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK SECTION -->
+    <section id="proyek" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">Proyek</h2>
+      
+      <div class="filters" role="tablist" aria-label="Filter proyek">
+        <button 
+          class="btn active" 
+          data-filter="all" 
+          role="tab" 
+          aria-selected="true"
+          aria-controls="projectGrid"
+        >
+          <span aria-hidden="true">🎯</span> Semua
+        </button>
+        <button 
+          class="btn" 
+          data-filter="web" 
+          role="tab" 
+          aria-selected="false"
+          aria-controls="projectGrid"
+        >
+          <span aria-hidden="true">🌐</span> Web
+        </button>
+        <button 
+          class="btn" 
+          data-filter="network" 
+          role="tab" 
+          aria-selected="false"
+          aria-controls="projectGrid"
+        >
+          <span aria-hidden="true">🔗</span> Network
+        </button>
+        <button 
+          class="btn" 
+          data-filter="ui" 
+          role="tab" 
+          aria-selected="false"
+          aria-controls="projectGrid"
+        >
+          <span aria-hidden="true">🎨</span> UI/UX
+        </button>
+      </div>
+      
+      <div class="grid cols-3" id="projectGrid" role="tabpanel">
+
+        <!-- Project 1: Web -->
+<article class="project card" data-cat="web">
+  <div class="thumb">
+    <img alt="Screenshot sistem portfolio sederhana" 
+         src="assets/logo portofolio.jpg"
+         loading="lazy" width="400" height="300">
+  </div>
+  <div>
+    <h3>Sistem Portfolio Sederhana</h3>
+    <p>Halaman portofolio statis yang responsif dengan filter proyek dinamis dan animasi modern serta elegan.</p>
+  </div>
+</article>
+
+<!-- Project 2: Network -->
+<article class="project card" data-cat="network">
+  <div class="thumb">
+    <img alt="topologi jaringan FTTH" 
+         src="assets/ftth.jpg"
+         loading="lazy" width="400" height="300">
+  </div>
+  <div>
+    <h3>Jaringan FTTH</h3>
+    <p>Perancangan jaringan internet fiber optic agar bisa di gunakan untuk internetan di rumah.</p>
+  </div>
+</article>
+
+<!-- Project 3: UI/UX Mockup-->
+<article class="project card" data-cat="ui">
+  <div class="thumb">
+    <img alt="Mockup UI\UX Design" 
+         src="assets/MOCKUP MUHAMMAD NAUFAL.png"
+         loading="lazy" width="400" height="300">
+  </div>
+  <div>
+    <h3>Rancangan Mockup & UI Design</h3>
+    <p>Perancangan mockup dan UI untuk sebuah aplikasi rekomndasi coffeshop yang terdekat dengan rating yang tinggi.</p>
+  </div>
+</article>
+
+<!-- Project 4: UI/UX Storyboard-->
+<article class="project card" data-cat="ui">
+  <div class="thumb">
+    <img alt="StoryBoard" 
+         src="assets/Storyboard.png"
+         loading="lazy" width="400" height="300">
+  </div>
+  <div>
+    <h3>Rancangan StoryBoard coffeshop</h3>
+    <p>Perancangan sebuah aplikasi rekomendasi coffeshop yang di rancang melalui sebuah alu cerita.</p>
+  </div>
+</article>
+<!-- Project 5: UI/UX Studi kasus sistem transportasi online-->
+       <article class="project card" data-cat="web">
+  <div class="thumb">
+    <img alt="Sistem oop transportasi online" 
+         src="assets/Struktur opp.jpg"
+         loading="lazy" width="400" height="300">
+  </div>
+  <div>
+    <h3>Sistem transportasi online</h3>
+    <p>Struktur oop sistem transportasi online dengan backend menggunakan python yang sudah di rancang dengan oop dengan tampilan menggunakan html, css dan js.</p>
+  </div>
+</article>
+
+<!-- Project 6: UI/UX -->
+<article class="project card" data-cat="ui">
+  <div class="thumb">
+    <img alt="Figma Design Poster" 
+         src="assets/Figma.jpg"
+         loading="lazy" width="400" height="300">
+  </div>
+  <div>
+    <h3>Poster Sepatu Nike Airforce</h3>
+    <p>Rancangan poster yang di buat dengan figma.</p>
+  </div>
+</article>
+      </div>
+    </section>
+
+    <!-- SERTIFIKAT SECTION -->
+    <section id="sertifikat" aria-labelledby="certificates-title">
+      <h2 id="certificates-title" class="section-title">Sertifikat</h2>
+      
+      <div class="cert-grid">
+        <article class="cert">
+          <div class="cert-img-wrapper">
+            <img 
+              src="assets/SERTIFIKAT DICODING-1.jpg" 
+              alt="Sertifikat Belajar Dasar AI dari Dicoding"
+              loading="lazy"
+              width="300"
+              height="200"
+            />
+          </div>
+          <div class="meta">
+            <div class="cert-info">
+              <h4>Belajar Pemograman Java</h4>
+              <small>Dicoding • 11 Agustus 2025</small>
+            </div>
+            <button 
+              onclick="openModal('assets/SERTIFIKAT DICODING-1.jpg', 'Belajar Pemograman Java')" 
+              aria-label="Perbesar sertifikat Belajar Java"
+            >
+              <span aria-hidden="true">🔍</span> Lihat
+            </button>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="cert-img-wrapper">
+            <img 
+              src="assets/sertifikat_dicoding-1.jpg" 
+              alt="Sertifikat Pemrograman Dengan Java"
+              loading="lazy"
+              width="300"
+              height="200"
+            />
+          </div>
+          <div class="meta">
+            <div class="cert-info">
+              <h4>Belajar Dasar AI</h4>
+              <small>Dicoding • 28 September 2025</small>
+            </div>
+            <button 
+              onclick="openModal('assets/sertifikat_dicoding-1.jpg', 'Belajar Dasar AI')" 
+              aria-label="Perbesar sertifikat Belajar Dasar AI"
+            >
+              <span aria-hidden="true">🔍</span> Lihat
+            </button>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="cert-img-wrapper">
+            <img 
+              src="assets/sertifikat seminar prodi.png" 
+              alt="Sertifikat Seimanar Prodi Informatika"
+              loading="lazy"
+              width="300"
+              height="200"
+            />
+          </div>
+          <div class="meta">
+            <div class="cert-info">
+              <h4>Seminar Prodi Informatika</h4>
+              <small> Universitas Pelita Bangsa</small>
+            </div>
+            <button 
+              onclick="openModal('assets/sertifikat seminar prodi.png', 'Seminar Prodi Informatika')" 
+              aria-label="Perbesar sertifikat Seeminar Prodi Informatika"
+            >
+              <span aria-hidden="true">🔍</span> Lihat
+            </button>
+          </div>
+        </article>
+
+      
+
+      <!-- Modal Sertifikat -->
+      <dialog id="imgModal" class="modal" aria-labelledby="modal-title" aria-modal="true">
+        <div class="bar">
+          <h4 id="modal-title">Lihat Sertifikat</h4>
+          <button 
+            onclick="closeModal()" 
+            class="btn btn-ghost" 
+            aria-label="Tutup modal"
+          >
+            <span aria-hidden="true">✖</span> Tutup
+          </button>
+        </div>
+        <div class="content">
+          <img id="modalImg" src="" alt="" loading="lazy" />
+        </div>
+      </dialog>
+    </section>
+
+    <!-- KONTAK SECTION -->
+    <section id="kontak" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title">Kontak</h2>
+      
+      <div class="grid cols-2">
+        <article class="card">
+          <h3 style="margin-top:0; margin-bottom:16px">Kirim Pesan</h3>
+          
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="nama">Nama Lengkap *</label>
+              <input 
+                id="nama" 
+                name="nama" 
+                type="text"
+                placeholder="Masukkan nama Anda" 
+                required 
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input 
+                id="email" 
+                name="email" 
+                type="email" 
+                placeholder="nama@gmail.com" 
+                required 
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subjek">Subjek *</label>
+              <input 
+                id="subjek" 
+                name="subjek" 
+                type="text"
+                placeholder="Topik pesan Anda" 
+                required 
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="pesan">Pesan *</label>
+              <textarea 
+                id="pesan" 
+                name="pesan" 
+                placeholder="Tulis pesan Anda di sini..." 
+                required 
+                aria-required="true"
+              ></textarea>
+            </div>
+            
+            <div class="cta-row">
+              <button class="btn" type="submit" aria-label="Kirim pesan via email">
+                <span aria-hidden="true">📧</span> Kirim via Email
+              </button>
+              <a 
+                class="btn btn-outline" 
+                id="waLink" 
+                href="#" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="Kirim pesan via WhatsApp (terbuka di tab baru)"
+              >
+                <span aria-hidden="true">💬</span> WhatsApp
+              </a>
+            </div>
+            
+            <div style="margin-top:14px; padding:10px; background:color-mix(in oklab, var(--brand), transparent 92%); border-radius:var(--radius); border-left:3px solid var(--brand)">
+              <small style="color:var(--muted)">
+                <strong>ℹ️ Catatan:</strong> Form ini akan membuka aplikasi email/WhatsApp dengan isi pesan otomatis.
+              </small>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <h3 style="margin-top:0; margin-bottom:16px">Info Kontak</h3>
+          
+          <div style="display:grid; gap:14px">
+            <div>
+              <strong style="display:block; margin-bottom:4px">📧 gmail</strong>
+              <a id="mailto" href="mailto:you@example.com" style="color:var(--brand)">
+                you@example.com
+              </a>
+            </div>
+            
+            <div>
+              <strong style="display:block; margin-bottom:4px">💬 WhatsApp</strong>
+              <a 
+                id="waShown" 
+                href="https://wa.me/6281385366905" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style="color:var(--brand)"
+              >
+                +62 813-8536-6905
+              </a>
+            </div>
+            
+            <div>
+              <strong style="display:block; margin-bottom:4px">📍 Lokasi</strong>
+              <span style="color:var(--muted)">Indonesia</span>
+            </div>
+
+            <div>
+              <strong style="display:block; margin-bottom:10px">🔗 Sosial Media</strong>
+              <div class="cta-row small">
+                <a class="btn btn-ghost" href="https://github.com/muhammadnaufal" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  GitHub
+                </a>
+                <a class="btn btn-ghost" href="https://www.instagram.com/novalfaqihh?igsh=MW5zcHltdGF4NnZ6aQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  Instagram
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-top:20px; padding:12px; background:color-mix(in oklab, var(--warn), transparent 90%); border-radius:var(--radius); border-left:3px solid var(--warn)">
+            <small style="color:var(--muted)">
+              <strong></strong> Berikut adalah kontak saya.
+            </small>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container">
+      <p>
+        © <span id="year"></span> Muhammad Naufal Fathuroni • 
+        Dibuat dengan <span style="color:var(--danger)" aria-label="cinta">❤️</span> 
+        menggunakan HTML, CSS, & JavaScript
+      </p>
+      <p style="margin-top:8px">
+        <a href="#beranda" style="color:var(--brand)">Kembali ke atas ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+</body>
+</html>
