@@ -120,7 +120,7 @@
           <div class="cta-row">
             <a 
               class="btn" 
-              href="assets/RESUME_NAUFAL.pdf" 
+              href="assets/RESUME NAUFALpdf.jpg" 
               download="Muhammad_Naufal_CV" 
               target="_blank"
               aria-label="Unduh CV saya dalam format PDF"
@@ -274,85 +274,10 @@
         </button>
       </div>
       
-      <div class="grid cols-3" id="projectGrid" role="tabpanel">
-
-        <!-- Project 1: Web -->
-<article class="project card" data-cat="web">
-  <div class="thumb">
-    <img alt="Screenshot sistem portfolio sederhana" 
-         src="assets/logo portofolio.jpg"
-         loading="lazy" width="400" height="300">
-  </div>
-  <div>
-    <h3>Sistem Portfolio Sederhana</h3>
-    <p>Halaman portofolio statis yang responsif dengan filter proyek dinamis dan animasi modern serta elegan.</p>
-  </div>
-</article>
-
-<!-- Project 2: Network -->
-<article class="project card" data-cat="network">
-  <div class="thumb">
-    <img alt="topologi jaringan FTTH" 
-         src="assets/ftth.jpg"
-         loading="lazy" width="400" height="300">
-  </div>
-  <div>
-    <h3>Jaringan FTTH</h3>
-    <p>Perancangan jaringan internet fiber optic agar bisa di gunakan untuk internetan di rumah.</p>
-  </div>
-</article>
-
-<!-- Project 3: UI/UX Mockup-->
-<article class="project card" data-cat="ui">
-  <div class="thumb">
-    <img alt="Mockup UI\UX Design" 
-         src="assets/MOCKUP MUHAMMAD NAUFAL.png"
-         loading="lazy" width="400" height="300">
-  </div>
-  <div>
-    <h3>Rancangan Mockup & UI Design</h3>
-    <p>Perancangan mockup dan UI untuk sebuah aplikasi rekomndasi coffeshop yang terdekat dengan rating yang tinggi.</p>
-  </div>
-</article>
-
-<!-- Project 4: UI/UX Storyboard-->
-<article class="project card" data-cat="ui">
-  <div class="thumb">
-    <img alt="StoryBoard" 
-         src="assets/Storyboard.png"
-         loading="lazy" width="400" height="300">
-  </div>
-  <div>
-    <h3>Rancangan StoryBoard coffeshop</h3>
-    <p>Perancangan sebuah aplikasi rekomendasi coffeshop yang di rancang melalui sebuah alu cerita.</p>
-  </div>
-</article>
-<!-- Project 5: UI/UX Studi kasus sistem transportasi online-->
-       <article class="project card" data-cat="web">
-  <div class="thumb">
-    <img alt="Sistem oop transportasi online" 
-         src="assets/Struktur opp.jpg"
-         loading="lazy" width="400" height="300">
-  </div>
-  <div>
-    <h3>Sistem transportasi online</h3>
-    <p>Struktur oop sistem transportasi online dengan backend menggunakan python yang sudah di rancang dengan oop dengan tampilan menggunakan html, css dan js.</p>
-  </div>
-</article>
-
-<!-- Project 6: UI/UX -->
-<article class="project card" data-cat="ui">
-  <div class="thumb">
-    <img alt="Figma Design Poster" 
-         src="assets/Figma.jpg"
-         loading="lazy" width="400" height="300">
-  </div>
-  <div>
-    <h3>Poster Sepatu Nike Airforce</h3>
-    <p>Rancangan poster yang di buat dengan figma.</p>
-  </div>
-</article>
+      <!-- Kartu proyek di-render otomatis dari projects-data.js -->
+      <div class="grid cols-3" id="projectGrid" role="tabpanel" aria-label="Daftar proyek">
       </div>
+
     </section>
 
     <!-- SERTIFIKAT SECTION -->
@@ -426,6 +351,31 @@
             <button 
               onclick="openModal('assets/sertifikat seminar prodi.png', 'Seminar Prodi Informatika')" 
               aria-label="Perbesar sertifikat Seeminar Prodi Informatika"
+            >
+              <span aria-hidden="true">🔍</span> Lihat
+            </button>
+          </div>
+        </article>
+
+        <article class="cert">
+          <div class="cert-img-wrapper">
+            <img 
+              src="assets/sertifikat_aws_dicoding_page-0001.jpg" 
+              alt="Sertifikat Seimanar Prodi Informatika"
+              loading="lazy"
+              width="300"
+              height="200"
+            />
+          </div>
+          <div class="meta">
+            <div class="cert-info">
+              
+              <h4>Belajar claud Dan Gen AI Di AWS</h4>
+              <small> Dicoding • 25 November 2025</small>
+            </div>
+            <button 
+              onclick="openModal('assets/sertifikat_aws_dicoding_page-0001.jpg', 'Belajar claud Dan Gen AI Di AWS')" 
+              aria-label="Perbesar sertifikat Belajar claud Dan Gen AI Di AWS"
             >
               <span aria-hidden="true">🔍</span> Lihat
             </button>
@@ -598,7 +548,66 @@
     </div>
   </footer>
 
+  <!-- Project Detail Modal -->
+  <dialog id="projectModal" class="modal project-modal" aria-labelledby="project-modal-title" aria-modal="true">
+    <div class="bar">
+      <div class="project-modal-header-info">
+        <span class="project-modal-badge" id="projectModalBadge">Web</span>
+        <h4 id="project-modal-title">Judul Proyek</h4>
+      </div>
+      <button onclick="closeProjectModal()" class="btn btn-ghost" aria-label="Tutup modal proyek">
+        <span aria-hidden="true">✖</span> Tutup
+      </button>
+    </div>
+    <div class="content project-modal-body">
+      <!-- Galeri Foto -->
+      <div class="project-gallery" id="projectGallery">
+        <div class="gallery-main">
+          <img id="galleryMainImg" src="" alt="" />
+          <button class="gallery-nav prev" id="galleryPrev" aria-label="Foto sebelumnya">&#8249;</button>
+          <button class="gallery-nav next" id="galleryNext" aria-label="Foto berikutnya">&#8250;</button>
+          <div class="gallery-counter" id="galleryCounter">1 / 1</div>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+
+      <!-- Deskripsi -->
+      <div class="project-modal-desc">
+        <div class="project-modal-meta">
+          <div class="project-modal-meta-item">
+            <span class="meta-icon">📁</span>
+            <div>
+              <small>Kategori</small>
+              <strong id="projectModalCategory">-</strong>
+            </div>
+          </div>
+          <div class="project-modal-meta-item">
+            <span class="meta-icon">🛠️</span>
+            <div>
+              <small>Teknologi</small>
+              <strong id="projectModalTech">-</strong>
+            </div>
+          </div>
+          <div class="project-modal-meta-item">
+            <span class="meta-icon">📅</span>
+            <div>
+              <small>Tahun</small>
+              <strong id="projectModalYear">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="projectModalDescTitle"></h3>
+        <p id="projectModalDesc"></p>
+
+        <div id="projectModalFeatures" class="project-features"></div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Scripts -->
+  <!-- 📌 Edit projects-data.js untuk menambah proyek & foto -->
+  <script src="projects-data.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

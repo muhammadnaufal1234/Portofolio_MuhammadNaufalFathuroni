@@ -182,12 +182,66 @@ const Navigation = {
 };
 
 // ====================================
+// PROJECT GRID RENDERER
+// Render kartu proyek dari projects-data.js
+// ====================================
+
+const ProjectGrid = {
+  init() {
+    const grid = document.getElementById("projectGrid");
+    if (!grid || typeof PROJECT_DATA === "undefined") return;
+
+    // Render semua kartu dari data
+    grid.innerHTML = Object.entries(PROJECT_DATA)
+      .map(([id, data]) => this.renderCard(id, data))
+      .join("");
+  },
+
+  renderCard(id, data) {
+    // Escape HTML untuk keamanan
+    const safe = (str) => String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    return `
+      <article
+        class="project card"
+        data-cat="${safe(data.cat)}"
+        data-project-id="${safe(id)}"
+        style="cursor:pointer;"
+        role="button"
+        tabindex="0"
+        aria-label="Lihat detail ${safe(data.title)}"
+      >
+        <div class="thumb">
+          <img
+            alt="${safe(data.title)}"
+            src="${safe(data.cover)}"
+            loading="lazy"
+            width="400"
+            height="300"
+          />
+          <div class="thumb-overlay"><span>🔍 Lihat Detail</span></div>
+        </div>
+        <div class="project-info">
+          <h3>${safe(data.title)}</h3>
+          <p>${safe(data.shortDesc)}</p>
+        </div>
+      </article>
+    `;
+  },
+};
+
+// ====================================
 // PROJECT FILTER
 // ====================================
 
 const ProjectFilter = {
   init() {
     this.filterBtns = document.querySelectorAll(".filters .btn");
+    // Query ulang setelah ProjectGrid selesai render
     this.projects = document.querySelectorAll(".project");
 
     this.filterBtns.forEach((btn) => {
@@ -332,6 +386,176 @@ const CertificateModal = {
 // Global functions for modal (dipanggil dari HTML)
 window.openModal = (src, title) => CertificateModal.open(src, title);
 window.closeModal = () => CertificateModal.close();
+
+// ====================================
+// PROJECT DETAIL MODAL
+// ====================================
+// Data proyek & foto dipisahkan ke file:
+//   👉  projects-data.js
+// Edit file tersebut untuk menambah/ubah proyek dan foto.
+
+
+const ProjectModal = {
+  currentIndex: 0,
+  currentImages: [],
+
+  init() {
+    this.modal = document.getElementById("projectModal");
+    this.mainImg = document.getElementById("galleryMainImg");
+    this.thumbsEl = document.getElementById("galleryThumbs");
+    this.counter = document.getElementById("galleryCounter");
+    this.prevBtn = document.getElementById("galleryPrev");
+    this.nextBtn = document.getElementById("galleryNext");
+
+    // Event: klik kartu proyek
+    document.querySelectorAll(".project[data-project-id]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = card.getAttribute("data-project-id");
+        this.open(id);
+      });
+      // Keyboard support
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const id = card.getAttribute("data-project-id");
+          this.open(id);
+        }
+      });
+    });
+
+    // Navigasi galeri
+    this.prevBtn?.addEventListener("click", () => this.navigate(-1));
+    this.nextBtn?.addEventListener("click", () => this.navigate(1));
+
+    // Tutup saat klik backdrop
+    this.modal?.addEventListener("click", (e) => {
+      if (e.target === this.modal) this.close();
+    });
+
+    // Keyboard: Escape, Arrow
+    document.addEventListener("keydown", (e) => {
+      if (!this.modal?.open) return;
+      if (e.key === "Escape") this.close();
+      if (e.key === "ArrowLeft") this.navigate(-1);
+      if (e.key === "ArrowRight") this.navigate(1);
+    });
+  },
+
+  open(projectId) {
+    const data = PROJECT_DATA[projectId];
+    if (!data || !this.modal) return;
+
+    // Isi data
+    document.getElementById("project-modal-title").textContent = data.title;
+    document.getElementById("projectModalBadge").textContent = data.badge;
+    document.getElementById("projectModalCategory").textContent = data.category;
+    document.getElementById("projectModalTech").textContent = data.tech;
+    document.getElementById("projectModalYear").textContent = data.year;
+    document.getElementById("projectModalDescTitle").textContent = data.descTitle;
+    document.getElementById("projectModalDesc").textContent = data.desc;
+
+    // Features
+    const featEl = document.getElementById("projectModalFeatures");
+    featEl.innerHTML = data.features
+      .map(f => `<span class="project-feature-chip">${f}</span>`)
+      .join("");
+
+    // Galeri
+    this.currentImages = data.images;
+    this.currentIndex = 0;
+    this.renderGallery();
+
+    this.modal.showModal();
+    document.body.style.overflow = "hidden";
+  },
+
+  close() {
+    if (!this.modal) return;
+    this.modal.close();
+    document.body.style.overflow = "";
+    // Reset blurred background
+    const galleryMain = this.mainImg?.closest(".gallery-main");
+    if (galleryMain) galleryMain.style.backgroundImage = "";
+  },
+
+  renderGallery() {
+    const images = this.currentImages;
+
+    // Thumbnail strip
+    this.thumbsEl.innerHTML = images.map((img, i) => `
+      <div class="gallery-thumb-item ${i === 0 ? "active" : ""}" data-index="${i}">
+        <img src="${img.src}" alt="${img.alt}" loading="lazy" />
+      </div>
+    `).join("");
+
+    this.thumbsEl.querySelectorAll(".gallery-thumb-item").forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        const idx = parseInt(thumb.getAttribute("data-index"));
+        this.goTo(idx);
+      });
+    });
+
+    // Sembunyikan nav jika hanya 1 foto
+    const showNav = images.length > 1;
+    if (this.prevBtn) this.prevBtn.style.display = showNav ? "flex" : "none";
+    if (this.nextBtn) this.nextBtn.style.display = showNav ? "flex" : "none";
+    if (this.counter) this.counter.style.display = showNav ? "block" : "none";
+    if (this.thumbsEl) this.thumbsEl.style.display = showNav ? "flex" : "none";
+
+    this.goTo(0, false);
+  },
+
+  goTo(index, animate = true) {
+    const images = this.currentImages;
+    if (index < 0 || index >= images.length) return;
+
+    const img = this.mainImg;
+
+    const doUpdate = () => {
+      this.currentIndex = index;
+      img.src = images[index].src;
+      img.alt = images[index].alt;
+      img.classList.remove("fade-out");
+
+      // Update blurred background — adaptive untuk portrait & landscape
+      const galleryMain = img.closest(".gallery-main");
+      if (galleryMain) {
+        galleryMain.style.backgroundImage = `url(${images[index].src})`;
+      }
+
+      // Update counter
+      if (this.counter) {
+        this.counter.textContent = `${index + 1} / ${images.length}`;
+      }
+
+      // Update nav buttons
+      if (this.prevBtn) this.prevBtn.disabled = index === 0;
+      if (this.nextBtn) this.nextBtn.disabled = index === images.length - 1;
+
+      // Update thumbnails
+      this.thumbsEl?.querySelectorAll(".gallery-thumb-item").forEach((t, i) => {
+        t.classList.toggle("active", i === index);
+      });
+    };
+
+    if (animate && img.src) {
+      img.classList.add("fade-out");
+      setTimeout(doUpdate, 280);
+    } else {
+      doUpdate();
+    }
+  },
+
+  navigate(dir) {
+    const newIndex = this.currentIndex + dir;
+    if (newIndex >= 0 && newIndex < this.currentImages.length) {
+      this.goTo(newIndex);
+    }
+  }
+};
+
+window.closeProjectModal = () => ProjectModal.close();
+
 
 // ====================================
 // CONTACT FORM
@@ -816,19 +1040,31 @@ const init = () => {
   // Update year in footer
   updateYear();
 
-  // Initialize all modules
-  ThemeManager.init();
-  Navigation.init();
-  ProjectFilter.init();
-  SkillMeters.init();
-  CertificateModal.init();
-  ContactForm.init();
-  ScrollAnimations.init();
-  Performance.init();
-  EasterEggs.init();
-  Accessibility.init();
+  // Helper: init modul dengan aman agar 1 error tidak blokir modul lain
+  const safeInit = (name, fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.warn(`⚠️ Module [${name}] failed:`, err.message);
+    }
+  };
+
+  // ThemeManager SELALU dijalankan pertama — paling penting
+  safeInit("ThemeManager",    () => ThemeManager.init());
+  safeInit("Navigation",      () => Navigation.init());
+  safeInit("ProjectGrid",     () => ProjectGrid.init());
+  safeInit("ProjectFilter",   () => ProjectFilter.init());
+  safeInit("SkillMeters",     () => SkillMeters.init());
+  safeInit("CertificateModal",() => CertificateModal.init());
+  safeInit("ProjectModal",    () => ProjectModal.init());
+  safeInit("ContactForm",     () => ContactForm.init());
+  safeInit("ScrollAnimations",() => ScrollAnimations.init());
+  safeInit("Performance",     () => Performance.init());
+  safeInit("EasterEggs",      () => EasterEggs.init());
+  safeInit("Accessibility",   () => Accessibility.init());
 
   console.log("✅ Portfolio initialized successfully!");
+};
 };
 
 // Initialize when DOM is ready

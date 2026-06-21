@@ -866,6 +866,359 @@ dialog::backdrop {
 }
 
 /* ==================== */
+/* Thumb Overlay */
+/* ==================== */
+
+.project .thumb {
+  position: relative;
+}
+
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(108,140,255,0.85), rgba(91,228,255,0.85));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  border-radius: var(--radius);
+}
+
+.thumb-overlay span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transform: translateY(10px);
+  transition: transform var(--transition-base);
+}
+
+.project:hover .thumb-overlay {
+  opacity: 1;
+}
+
+.project:hover .thumb-overlay span {
+  transform: translateY(0);
+}
+
+/* ==================== */
+/* Project Detail Modal */
+/* — Compact Card View — */
+/* ==================== */
+
+.project-modal {
+  /* Compact card — tidak terlalu besar */
+  width: min(780px, 94vw);
+  max-height: 90vh;
+}
+
+.project-modal .bar {
+  padding: 12px 16px;
+}
+
+.project-modal .bar h4 {
+  font-size: 16px;
+}
+
+.project-modal-header-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.project-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ── Body layout: kiri galeri | kanan deskripsi ── */
+.project-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 0;
+  overflow: hidden;
+  /* Tinggi body mengikuti konten galeri, tidak dipaksakan */
+  max-height: calc(90vh - 52px);
+}
+
+@media (max-width: 660px) {
+  .project-modal-body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+    max-height: calc(90vh - 52px);
+  }
+}
+
+/* ── Kolom Kiri: Galeri ── */
+.project-gallery {
+  background: #05080f;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Gambar utama: format LANDSCAPE 16:9 */
+.gallery-main {
+  position: relative;
+  overflow: hidden;
+  /* Rasio landscape 16:9 — rapi untuk semua foto */
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  flex-shrink: 0;
+  /* Background blur adaptive (diisi JS per foto) */
+  background: #05080f;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Blurred backdrop — mengisi sisi kosong secara otomatis */
+.gallery-main::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.28) saturate(0.5);
+  z-index: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+/* Foto utama — object-fit cover untuk landscape crop rapi */
+.gallery-main img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.gallery-main img.fade-out {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+/* Tombol navigasi prev/next */
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  z-index: 5;
+  padding: 0;
+  line-height: 1;
+  backdrop-filter: blur(4px);
+}
+
+.gallery-nav:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-nav.prev { left: 8px; }
+.gallery-nav.next { right: 8px; }
+
+.gallery-nav:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+.gallery-nav:disabled:hover {
+  background: rgba(0,0,0,0.55);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-50%) scale(1);
+}
+
+/* Counter 1/3 */
+.gallery-counter {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+/* Thumbnail strip landscape (bawah gambar utama) */
+.gallery-thumbs {
+  display: flex;
+  gap: 5px;
+  padding: 8px;
+  overflow-x: auto;
+  background: rgba(0,0,0,0.35);
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand) transparent;
+  flex-shrink: 0;
+}
+
+.gallery-thumbs::-webkit-scrollbar { height: 3px; }
+.gallery-thumbs::-webkit-scrollbar-thumb {
+  background: var(--brand);
+  border-radius: 999px;
+}
+
+/* Thumbnail: landscape 16:9 kecil */
+.gallery-thumb-item {
+  /* Rasio landscape untuk thumbnail */
+  width: 80px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+  opacity: 0.55;
+}
+
+.gallery-thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.gallery-thumb-item.active,
+.gallery-thumb-item:hover {
+  border-color: var(--brand);
+  opacity: 1;
+}
+
+/* ── Kolom Kanan: Deskripsi ── */
+.project-modal-desc {
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 1px solid var(--border);
+  background: var(--card);
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand) transparent;
+}
+
+.project-modal-desc::-webkit-scrollbar { width: 3px; }
+.project-modal-desc::-webkit-scrollbar-thumb {
+  background: var(--brand);
+  border-radius: 999px;
+}
+
+/* Meta info kotak kecil */
+.project-modal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+  background: color-mix(in oklab, var(--brand), transparent 92%);
+  border: 1px solid color-mix(in oklab, var(--brand), transparent 72%);
+  border-radius: var(--radius-sm);
+}
+
+.project-modal-meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.meta-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 20px;
+  margin-top: 1px;
+  text-align: center;
+}
+
+.project-modal-meta-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 1px;
+  line-height: 1;
+}
+
+.project-modal-meta-item strong {
+  display: block;
+  font-size: 11px;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+/* Judul & deskripsi */
+#projectModalDescTitle {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+#projectModalDesc {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+  text-align: justify;
+}
+
+/* Feature chips */
+.project-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.project-feature-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: color-mix(in oklab, var(--ok), transparent 86%);
+  border: 1px solid color-mix(in oklab, var(--ok), transparent 60%);
+  color: var(--ok);
+  letter-spacing: 0.1px;
+
+
+}
+
+/* ==================== */
 /* Forms */
 /* ==================== */
 
